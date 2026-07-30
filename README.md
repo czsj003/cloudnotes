@@ -56,3 +56,57 @@ Currently under development.
 cd frontend
 npm install
 npm run dev
+```
+
+The frontend runs at `http://localhost:5173`.
+
+### Backend
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+The backend API runs at `http://localhost:5000`.
+
+Use the health endpoint to confirm that the API is running:
+
+```text
+GET http://localhost:5000/api/health
+```
+
+## Environment Variables
+
+Each application includes an `.env.example` file. Copy it to `.env`
+before starting local development.
+
+### Frontend
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### Backend
+
+```env
+NODE_ENV=development
+PORT=5000
+CLIENT_URL=http://localhost:5173
+
+MONGODB_URI=mongodb_connection_string
+JWT_SECRET=replace_with_a_secure_random_secret
+
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=your_access_key_id
+AWS_SECRET_ACCESS_KEY=your_secret_access_key
+AWS_S3_BUCKET_NAME=your_private_bucket_name
+```
+
+Never commit `.env` files, AWS credentials, database credentials, or JWT
+secrets. Commit only the provided `.env.example` files.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Database design](docs/database-design.md)
