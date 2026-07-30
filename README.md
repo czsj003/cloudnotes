@@ -95,6 +95,7 @@ PORT=5000
 CLIENT_URL=http://localhost:5173
 
 MONGODB_URI=mongodb_connection_string
+MONGODB_DB_NAME=cloud_notes
 JWT_SECRET=replace_with_a_secure_random_secret
 
 AWS_REGION=us-east-1
@@ -110,3 +111,23 @@ secrets. Commit only the provided `.env.example` files.
 
 - [Architecture](docs/architecture.md)
 - [Database design](docs/database-design.md)
+
+## Backend Foundation
+
+The Express API includes:
+
+- Validated environment variables
+- MongoDB connection management
+- Centralized JSON error handling
+- Consistent success responses
+- API and database health monitoring
+- Graceful server shutdown
+
+## Health Check
+
+```http
+GET /api/health
+```
+
+The health endpoint reports the application environment, database
+connection state, process uptime, and current timestamp.
