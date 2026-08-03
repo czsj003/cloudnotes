@@ -96,7 +96,8 @@ CLIENT_URL=http://localhost:5173
 
 MONGODB_URI=mongodb_connection_string
 MONGODB_DB_NAME=cloud_notes
-JWT_SECRET=replace_with_a_secure_random_secret
+JWT_SECRET=replace_with_a_secure_random_secret_at_least_32_characters
+JWT_EXPIRES_IN_SECONDS=604800
 
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=your_access_key_id
@@ -111,6 +112,9 @@ secrets. Commit only the provided `.env.example` files.
 
 - [Architecture](docs/architecture.md)
 - [Database design](docs/database-design.md)
+- [Day 1 notes](docs/DAY_1_NOTES.md)
+- [Day 2 notes](docs/DAY_2_NOTES.md)
+- [Day 3 notes](docs/DAY_3_NOTES.md)
 
 ## Backend Foundation
 
@@ -131,3 +135,33 @@ GET /api/health
 
 The health endpoint reports the application environment, database
 connection state, process uptime, and current timestamp.
+
+## Authentication API
+
+### Register
+
+```http
+POST /api/auth/register
+```
+
+### Login
+
+```http
+POST /api/auth/login
+```
+
+### Current User
+
+```http
+GET /api/auth/me
+Authorization: Bearer <token>
+```
+
+Passwords are hashed before storage. Protected routes verify JWT access
+tokens and confirm that the referenced user still exists.
+
+## Development Journal
+
+Each development day has a `docs/DAY_X_NOTES.md` entry containing the
+day's goal, completed work, technology used, and next step. Updating this
+file is part of the completion checklist for every future development day.

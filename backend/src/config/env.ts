@@ -22,7 +22,15 @@ const environmentSchema = z.object({
         ),
     MONGODB_DB_NAME: z.string().min(1).default("cloud_notes"),
 
-    JWT_SECRET: z.string().optional(),
+    JWT_SECRET: z
+        .string()
+        .min(32, "JWT_SECRET must contain at least 32 characters"),
+
+    JWT_EXPIRES_IN_SECONDS: z.coerce
+        .number()
+        .int()
+        .positive()
+        .default(604800),
 
     AWS_REGION: z.string().optional(),
     AWS_ACCESS_KEY_ID: z.string().optional(),
