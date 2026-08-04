@@ -115,6 +115,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 1 notes](docs/DAY_1_NOTES.md)
 - [Day 2 notes](docs/DAY_2_NOTES.md)
 - [Day 3 notes](docs/DAY_3_NOTES.md)
+- [Day 4 notes](docs/DAY_4_NOTES.md)
 
 ## Backend Foundation
 
@@ -165,3 +166,19 @@ tokens and confirm that the referenced user still exists.
 Each development day has a `docs/DAY_X_NOTES.md` entry containing the
 day's goal, completed work, technology used, and next step. Updating this
 file is part of the completion checklist for every future development day.
+
+## Frontend Authentication
+
+The React application includes:
+
+- Registration and login forms
+- React Hook Form and Zod validation
+- Global authentication state through AuthContext
+- Axios JWT request interception
+- Session restoration through `/api/auth/me`
+- Protected and public-only routes
+- Automatic logout when a token becomes invalid
+
+The MVP stores the access token in localStorage. A production hardening
+step would migrate authentication to secure HttpOnly cookies with CSRF
+protection.
