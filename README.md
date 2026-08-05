@@ -116,6 +116,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 2 notes](docs/DAY_2_NOTES.md)
 - [Day 3 notes](docs/DAY_3_NOTES.md)
 - [Day 4 notes](docs/DAY_4_NOTES.md)
+- [Day 5 notes](docs/DAY_5_NOTES.md)
 
 ## Backend Foundation
 
@@ -182,3 +183,47 @@ The React application includes:
 The MVP stores the access token in localStorage. A production hardening
 step would migrate authentication to secure HttpOnly cookies with CSRF
 protection.
+
+## Notes API
+
+All Notes routes require a Bearer access token. Every database operation
+also includes the authenticated user's ID, preventing users from reading,
+updating, or deleting another user's notes.
+
+### List Notes
+
+```http
+GET /api/notes
+```
+
+Supported query parameters:
+
+- `search`
+- `tag`
+- `sort`
+- `page`
+- `limit`
+
+### Create Note
+
+```http
+POST /api/notes
+```
+
+### Get Note
+
+```http
+GET /api/notes/:id
+```
+
+### Update Note
+
+```http
+PATCH /api/notes/:id
+```
+
+### Delete Note
+
+```http
+DELETE /api/notes/:id
+```

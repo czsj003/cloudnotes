@@ -42,6 +42,8 @@ export function validate(schema: ZodType) {
             query?: unknown;
         };
 
+        request.validated = validatedData;
+
         if (validatedData.body !== undefined) {
             request.body = validatedData.body;
         }

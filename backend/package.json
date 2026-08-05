@@ -10,7 +10,9 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "typecheck:auth-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/auth-smoke-test.ts src/types/express.d.ts",
-    "test:auth": "tsx scripts/auth-smoke-test.ts"
+    "typecheck:notes-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/notes-smoke-test.ts src/types/express.d.ts",
+    "test:auth": "tsx scripts/auth-smoke-test.ts",
+    "test:notes": "tsx scripts/notes-smoke-test.ts"
   },
   "keywords": [],
   "author": "",
