@@ -11,6 +11,9 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { ProtectedRoute } from "./routes/ProtectedRoute";
 import { PublicOnlyRoute } from "./routes/PublicOnlyRoute";
+import { AppLayout } from "./components/layout/AppLayout";
+import { NoteDetailPage } from "./pages/NoteDetailPage";
+import { NotesPage } from "./pages/NotesPage";
 
 import "./App.css";
 
@@ -32,10 +35,22 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route
-          path="/dashboard"
-          element={<DashboardPage />}
-        />
+        <Route element={<AppLayout />}>
+          <Route
+            path="/dashboard"
+            element={<DashboardPage />}
+          />
+
+          <Route
+            path="/notes"
+            element={<NotesPage />}
+          />
+
+          <Route
+            path="/notes/:id"
+            element={<NoteDetailPage />}
+          />
+        </Route>
       </Route>
 
       <Route

@@ -117,6 +117,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 3 notes](docs/DAY_3_NOTES.md)
 - [Day 4 notes](docs/DAY_4_NOTES.md)
 - [Day 5 notes](docs/DAY_5_NOTES.md)
+- [Day 6 notes](docs/DAY_6_NOTES.md)
 
 ## Backend Foundation
 
@@ -227,3 +228,18 @@ PATCH /api/notes/:id
 ```http
 DELETE /api/notes/:id
 ```
+
+## Notes Frontend
+
+Authenticated users can manage their personal notes from the React UI:
+
+- Create notes with a title, content, and normalized tags
+- Browse notes with server-backed pagination
+- Search titles and content
+- Filter by tag and change the sort order
+- Open a note detail page and save edits
+- Review a confirmation dialog before deletion
+- See loading, empty, validation, and request-error states
+
+The frontend calls only the authenticated Notes API. The backend applies
+the current user's ID to every query, so notes remain isolated by account.
