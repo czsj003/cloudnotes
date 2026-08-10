@@ -118,6 +118,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 4 notes](docs/DAY_4_NOTES.md)
 - [Day 5 notes](docs/DAY_5_NOTES.md)
 - [Day 6 notes](docs/DAY_6_NOTES.md)
+- [Day 7 notes](docs/DAY_7_NOTES.md)
 
 ## Backend Foundation
 
@@ -243,3 +244,39 @@ Authenticated users can manage their personal notes from the React UI:
 
 The frontend calls only the authenticated Notes API. The backend applies
 the current user's ID to every query, so notes remain isolated by account.
+
+## File Metadata API
+
+All File routes require a Bearer access token. Every database query also
+includes the authenticated user's ID. Internal storage fields such as
+`storedName` and `s3Key` are not exposed by public API responses.
+
+### List Files
+
+```http
+GET /api/files
+```
+
+Supported query parameters:
+
+- `search`
+- `tag`
+- `sort`
+- `page`
+- `limit`
+
+### Get File Metadata
+
+```http
+GET /api/files/:fileId
+```
+
+### Update File Metadata
+
+```http
+PATCH /api/files/:fileId
+```
+
+File upload, download, and S3 object deletion will be added during the AWS
+integration stage so database metadata cannot become detached from its S3
+object.

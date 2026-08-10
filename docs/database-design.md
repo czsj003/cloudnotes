@@ -43,3 +43,12 @@
 - Every file record belongs to exactly one user.
 - Actual file contents are stored in AWS S3.
 - MongoDB stores only file metadata and the S3 object key.
+
+## File Metadata Rules
+
+- `s3Key` is globally unique.
+- File contents are stored in AWS S3, not MongoDB.
+- `storedName` and `s3Key` are internal backend fields.
+- Public API responses do not expose `userId`, `storedName`, or `s3Key`.
+- Every file query is scoped to the authenticated user's ID.
+- Tags are normalized to lowercase and duplicate tags are removed.
