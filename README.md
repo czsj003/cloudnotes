@@ -119,6 +119,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 5 notes](docs/DAY_5_NOTES.md)
 - [Day 6 notes](docs/DAY_6_NOTES.md)
 - [Day 7 notes](docs/DAY_7_NOTES.md)
+- [Day 8 notes](docs/DAY_8_NOTES.md)
 
 ## Backend Foundation
 
@@ -280,3 +281,35 @@ PATCH /api/files/:fileId
 File upload, download, and S3 object deletion will be added during the AWS
 integration stage so database metadata cannot become detached from its S3
 object.
+
+### Upload File
+
+```http
+POST /api/files
+Authorization: Bearer <token>
+Content-Type: multipart/form-data
+```
+
+Multipart fields:
+
+- `file`: required single file
+- `tags`: optional comma-separated tags
+- `description`: optional description
+
+Allowed file extensions:
+
+- PDF
+- JPG and JPEG
+- PNG
+- TXT
+- Markdown
+- DOC
+- DOCX
+
+Uploads are limited to 10 MB by default. The backend validates the request,
+checks the user's storage quota, generates a user-scoped S3 object key,
+uploads the object to a private S3 bucket, and then stores metadata in
+MongoDB.
+
+If the database write fails after S3 succeeds, the backend attempts to
+remove the uploaded object so storage and metadata do not become detached.

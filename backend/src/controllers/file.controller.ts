@@ -8,6 +8,9 @@ import {
     listFiles,
     updateFileMetadata,
 } from "../services/file.service.js";
+import {
+    uploadUserFile,
+} from "../services/fileUpload.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sendSuccess } from "../utils/sendResponse.js";
@@ -15,6 +18,7 @@ import type {
     FileIdParams,
     ListFilesQuery,
     UpdateFileMetadataInput,
+    UploadFileInput,
 } from "../validators/file.validator.js";
 
 function getCurrentUserId(
@@ -48,55 +52,108 @@ function getFileId(
     return params.fileId;
 }
 
-export const listFilesController = asyncHandler(
-    async (
-        request: Request,
-        response: Response,
-    ) => {
-        const userId = getCurrentUserId(request);
+export const uploadFileController =
+    asyncHandler(
+        async (
+            request: Request,
+            response: Response,
+        ) => {
+            if (!request.file) {
+                throw new ApiError(
+                    422,
+                    "A file is required",
+                );
+            }
 
-        const query =
-            request.validated?.query as
-            | ListFilesQuery
-            | undefined;
+            const input =
+                request.validated?.body as
+                | UploadFileInput
+                | undefined;
 
-        if (!query) {
-            throw new ApiError(
-                400,
-                "Validated file query is missing",
-            );
-        }
+            if (!input) {
+                throw new ApiError(
+                    400,
+                    "Validated upload data is missing",
+                );
+            }
 
-        const result = await listFiles(
-            userId,
-            query,
-        );
+            const file =
+                await uploadUserFile(
+                    getCurrentUserId(
+                        request,
+                    ),
+                    request.file,
+                    input,
+                );
 
-        sendSuccess(response, {
-            message: "Files retrieved successfully",
-            data: result,
-        });
-    },
-);
+            sendSuccess(response, {
+                statusCode: 201,
+                message:
+                    "File uploaded successfully",
+                data: {
+                    file,
+                },
+            });
+        },
+    );
 
-export const getFileController = asyncHandler(
-    async (
-        request: Request,
-        response: Response,
-    ) => {
-        const file = await getFileById(
-            getCurrentUserId(request),
-            getFileId(request),
-        );
+export const listFilesController =
+    asyncHandler(
+        async (
+            request: Request,
+            response: Response,
+        ) => {
+            const query =
+                request.validated?.query as
+                | ListFilesQuery
+                | undefined;
 
-        sendSuccess(response, {
-            message: "File retrieved successfully",
-            data: {
-                file,
-            },
-        });
-    },
-);
+            if (!query) {
+                throw new ApiError(
+                    400,
+                    "Validated file query is missing",
+                );
+            }
+
+            const result =
+                await listFiles(
+                    getCurrentUserId(
+                        request,
+                    ),
+                    query,
+                );
+
+            sendSuccess(response, {
+                message:
+                    "Files retrieved successfully",
+                data: result,
+            });
+        },
+    );
+
+export const getFileController =
+    asyncHandler(
+        async (
+            request: Request,
+            response: Response,
+        ) => {
+            const file =
+                await getFileById(
+                    getCurrentUserId(
+                        request,
+                    ),
+                    getFileId(request),
+                );
+
+            sendSuccess(response, {
+                message:
+                    "File retrieved successfully",
+                data: {
+                    file,
+                },
+            });
+        },
+    );
 
 export const updateFileMetadataController =
     asyncHandler(
@@ -116,11 +173,14 @@ export const updateFileMetadataController =
                 );
             }
 
-            const file = await updateFileMetadata(
-                getCurrentUserId(request),
-                getFileId(request),
-                input,
-            );
+            const file =
+                await updateFileMetadata(
+                    getCurrentUserId(
+                        request,
+                    ),
+                    getFileId(request),
+                    input,
+                );
 
             sendSuccess(response, {
                 message:
