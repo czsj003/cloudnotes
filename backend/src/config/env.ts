@@ -79,6 +79,13 @@ const environmentSchema = z.object({
         .positive()
         .max(25 * 1024 * 1024)
         .default(10 * 1024 * 1024),
+
+    DOWNLOAD_URL_EXPIRES_IN_SECONDS: z.coerce
+        .number()
+        .int()
+        .min(60)
+        .max(900)
+        .default(300),
 });
 
 const result = environmentSchema.safeParse(

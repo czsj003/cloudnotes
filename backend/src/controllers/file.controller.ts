@@ -9,11 +9,19 @@ import {
     updateFileMetadata,
 } from "../services/file.service.js";
 import {
+    createUserFileDownload,
+    deleteUserFile,
+} from "../services/fileLifecycle.service.js";
+import {
     uploadUserFile,
 } from "../services/fileUpload.service.js";
 import { ApiError } from "../utils/ApiError.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
-import { sendSuccess } from "../utils/sendResponse.js";
+import {
+    asyncHandler,
+} from "../utils/asyncHandler.js";
+import {
+    sendSuccess,
+} from "../utils/sendResponse.js";
 import type {
     FileIdParams,
     ListFilesQuery,
@@ -142,7 +150,9 @@ export const getFileController =
                     getCurrentUserId(
                         request,
                     ),
-                    getFileId(request),
+                    getFileId(
+                        request,
+                    ),
                 );
 
             sendSuccess(response, {
@@ -178,7 +188,9 @@ export const updateFileMetadataController =
                     getCurrentUserId(
                         request,
                     ),
-                    getFileId(request),
+                    getFileId(
+                        request,
+                    ),
                     input,
                 );
 
@@ -188,6 +200,55 @@ export const updateFileMetadataController =
                 data: {
                     file,
                 },
+            });
+        },
+    );
+
+export const getFileDownloadController =
+    asyncHandler(
+        async (
+            request: Request,
+            response: Response,
+        ) => {
+            const download =
+                await createUserFileDownload(
+                    getCurrentUserId(
+                        request,
+                    ),
+                    getFileId(
+                        request,
+                    ),
+                );
+
+            sendSuccess(response, {
+                message:
+                    "Download URL created successfully",
+                data: {
+                    download,
+                },
+            });
+        },
+    );
+
+export const deleteFileController =
+    asyncHandler(
+        async (
+            request: Request,
+            response: Response,
+        ) => {
+            await deleteUserFile(
+                getCurrentUserId(
+                    request,
+                ),
+                getFileId(
+                    request,
+                ),
+            );
+
+            sendSuccess(response, {
+                message:
+                    "File deleted successfully",
+                data: null,
             });
         },
     );

@@ -1,7 +1,9 @@
 import { Router } from "express";
 
 import {
+    deleteFileController,
     getFileController,
+    getFileDownloadController,
     listFilesController,
     updateFileMetadataController,
     uploadFileController,
@@ -40,6 +42,12 @@ fileRouter.get(
 );
 
 fileRouter.get(
+    "/:fileId/download",
+    validate(fileIdSchema),
+    getFileDownloadController,
+);
+
+fileRouter.get(
     "/:fileId",
     validate(fileIdSchema),
     getFileController,
@@ -51,6 +59,12 @@ fileRouter.patch(
         updateFileMetadataSchema,
     ),
     updateFileMetadataController,
+);
+
+fileRouter.delete(
+    "/:fileId",
+    validate(fileIdSchema),
+    deleteFileController,
 );
 
 export default fileRouter;

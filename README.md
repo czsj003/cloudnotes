@@ -99,10 +99,12 @@ MONGODB_DB_NAME=cloud_notes
 JWT_SECRET=replace_with_a_secure_random_secret_at_least_32_characters
 JWT_EXPIRES_IN_SECONDS=604800
 
-AWS_REGION=us-east-1
+AWS_REGION=us-east-2
 AWS_ACCESS_KEY_ID=your_access_key_id
 AWS_SECRET_ACCESS_KEY=your_secret_access_key
 AWS_S3_BUCKET_NAME=your_private_bucket_name
+MAX_FILE_SIZE_BYTES=10485760
+DOWNLOAD_URL_EXPIRES_IN_SECONDS=300
 ```
 
 Never commit `.env` files, AWS credentials, database credentials, or JWT
@@ -120,6 +122,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 6 notes](docs/DAY_6_NOTES.md)
 - [Day 7 notes](docs/DAY_7_NOTES.md)
 - [Day 8 notes](docs/DAY_8_NOTES.md)
+- [Day 9 notes](docs/DAY_9_NOTES.md)
 
 ## Backend Foundation
 
@@ -278,10 +281,6 @@ GET /api/files/:fileId
 PATCH /api/files/:fileId
 ```
 
-File upload, download, and S3 object deletion will be added during the AWS
-integration stage so database metadata cannot become detached from its S3
-object.
-
 ### Upload File
 
 ```http
@@ -313,3 +312,27 @@ MongoDB.
 
 If the database write fails after S3 succeeds, the backend attempts to
 remove the uploaded object so storage and metadata do not become detached.
+
+### Create Download URL
+
+```http
+GET /api/files/:fileId/download
+Authorization: Bearer <token>
+```
+
+The backend verifies file ownership and confirms that the private S3 object
+is accessible before returning a short-lived presigned URL. Download URLs
+expire after five minutes by default and include an attachment filename.
+Internal fields such as `s3Key` are never returned.
+
+### Delete File
+
+```http
+DELETE /api/files/:fileId
+Authorization: Bearer <token>
+```
+
+The backend verifies file ownership, deletes the S3 object, and then removes
+the MongoDB metadata. If S3 deletion fails, metadata remains available so the
+operation can be retried safely. In a versioned bucket, S3 creates a delete
+marker unless a specific object version is deleted.
