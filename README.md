@@ -123,6 +123,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 7 notes](docs/DAY_7_NOTES.md)
 - [Day 8 notes](docs/DAY_8_NOTES.md)
 - [Day 9 notes](docs/DAY_9_NOTES.md)
+- [Day 10 notes](docs/DAY_10_NOTES.md)
 
 ## Backend Foundation
 
@@ -336,3 +337,19 @@ The backend verifies file ownership, deletes the S3 object, and then removes
 the MongoDB metadata. If S3 deletion fails, metadata remains available so the
 operation can be retried safely. In a versioned bucket, S3 creates a delete
 marker unless a specific object version is deleted.
+
+## File Vault Frontend
+
+Authenticated users can manage private S3 files from the React UI:
+
+- Upload supported files up to 10 MB with optional tags and a description
+- Track upload progress and review clear validation or API errors
+- Browse, search, filter, sort, and paginate file metadata
+- Open a file detail page and edit its tags or description
+- Download files through short-lived presigned S3 URLs
+- Confirm before permanently deleting a file from S3 and MongoDB
+- Use the File Vault layout on desktop and mobile screen sizes
+
+The frontend sends uploads as `multipart/form-data`. Axios chooses the
+correct request content type and multipart boundary automatically; the
+shared API client must not force every request to `application/json`.

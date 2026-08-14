@@ -253,6 +253,7 @@ export function NotesPage() {
 
                             <PaginationControls
                                 pagination={data.pagination}
+                                ariaLabel="Notes pagination"
                                 onPageChange={setPage}
                             />
                         </>

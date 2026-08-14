@@ -10,11 +10,13 @@ import type {
 interface PaginationControlsProps {
     pagination: Pagination;
     onPageChange: (page: number) => void;
+    ariaLabel?: string;
 }
 
 export function PaginationControls({
     pagination,
     onPageChange,
+    ariaLabel = "Pagination",
 }: PaginationControlsProps) {
     if (pagination.totalPages <= 1) {
         return null;
@@ -23,7 +25,7 @@ export function PaginationControls({
     return (
         <nav
             className="pagination"
-            aria-label="Notes pagination"
+            aria-label={ariaLabel}
         >
             <button
                 className="secondary-button"

@@ -1,6 +1,7 @@
 import {
     FileText,
     FolderLock,
+    HardDrive,
     LayoutDashboard,
     LogOut,
 } from "lucide-react";
@@ -9,17 +10,27 @@ import {
     Outlet,
 } from "react-router-dom";
 
-import { useAuth } from "../../hooks/useAuth";
+import {
+    useAuth,
+} from "../../hooks/useAuth";
 
 export function AppLayout() {
-    const { user, logout } = useAuth();
+    const {
+        user,
+        logout,
+    } = useAuth();
 
     return (
         <div className="app-shell">
             <aside className="sidebar">
                 <div className="sidebar-brand">
-                    <FolderLock aria-hidden="true" />
-                    <span>Cloud Notes</span>
+                    <FolderLock
+                        aria-hidden="true"
+                    />
+
+                    <span>
+                        Cloud Notes
+                    </span>
                 </div>
 
                 <nav className="sidebar-nav">
@@ -38,12 +49,25 @@ export function AppLayout() {
                         />
                         Notes
                     </NavLink>
+
+                    <NavLink to="/files">
+                        <HardDrive
+                            size={19}
+                            aria-hidden="true"
+                        />
+                        File Vault
+                    </NavLink>
                 </nav>
 
                 <div className="sidebar-user">
                     <div>
-                        <strong>{user?.name}</strong>
-                        <span>{user?.email}</span>
+                        <strong>
+                            {user?.name}
+                        </strong>
+
+                        <span>
+                            {user?.email}
+                        </span>
                     </div>
 
                     <button
@@ -51,7 +75,10 @@ export function AppLayout() {
                         aria-label="Log out"
                         onClick={logout}
                     >
-                        <LogOut size={18} aria-hidden="true" />
+                        <LogOut
+                            size={18}
+                            aria-hidden="true"
+                        />
                     </button>
                 </div>
             </aside>
