@@ -1,19 +1,177 @@
+import axios from "axios";
 import {
     FileText,
+    Files,
     HardDrive,
+    RefreshCw,
 } from "lucide-react";
+import {
+    useCallback,
+    useEffect,
+    useState,
+} from "react";
 import {
     Link,
 } from "react-router-dom";
 
 import {
+    getDashboardRequest,
+} from "../api/dashboardApi";
+import {
+    PageLoader,
+} from "../components/common/PageLoader";
+import {
     useAuth,
 } from "../hooks/useAuth";
+import type {
+    DashboardData,
+} from "../types/dashboard";
+import {
+    formatDate,
+} from "../utils/formatDate";
+import {
+    formatFileSize,
+} from "../utils/formatFileSize";
+import {
+    getApiErrorMessage,
+} from "../utils/getApiErrorMessage";
+import {
+    truncateText,
+} from "../utils/truncateText";
 
 export function DashboardPage() {
     const {
         user,
     } = useAuth();
+
+    const [
+        dashboard,
+        setDashboard,
+    ] = useState<
+        DashboardData |
+        null
+    >(null);
+
+    const [
+        isLoading,
+        setIsLoading,
+    ] = useState(true);
+
+    const [
+        error,
+        setError,
+    ] = useState<
+        string |
+        null
+    >(null);
+
+    const loadDashboard =
+        useCallback(
+            async (
+                signal?: AbortSignal,
+            ) => {
+                setIsLoading(true);
+                setError(null);
+
+                try {
+                    const result =
+                        await getDashboardRequest(
+                            signal,
+                        );
+
+                    setDashboard(result);
+                } catch (
+                requestError
+                ) {
+                    if (
+                        axios.isAxiosError(
+                            requestError,
+                        ) &&
+                        requestError.code ===
+                        "ERR_CANCELED"
+                    ) {
+                        return;
+                    }
+
+                    setError(
+                        getApiErrorMessage(
+                            requestError,
+                            "Unable to load dashboard",
+                        ),
+                    );
+                } finally {
+                    if (
+                        !signal?.aborted
+                    ) {
+                        setIsLoading(
+                            false,
+                        );
+                    }
+                }
+            },
+            [],
+        );
+
+    useEffect(() => {
+        const controller =
+            new AbortController();
+
+        void loadDashboard(
+            controller.signal,
+        );
+
+        return () => {
+            controller.abort();
+        };
+    }, [loadDashboard]);
+
+    if (
+        isLoading &&
+        !dashboard
+    ) {
+        return <PageLoader />;
+    }
+
+    if (
+        error &&
+        !dashboard
+    ) {
+        return (
+            <main className="workspace-page">
+                <div
+                    className="content-error"
+                    role="alert"
+                >
+                    <p>{error}</p>
+
+                    <button
+                        className="secondary-button"
+                        type="button"
+                        onClick={() => {
+                            void loadDashboard();
+                        }}
+                    >
+                        <RefreshCw
+                            size={17}
+                            aria-hidden="true"
+                        />
+
+                        Try again
+                    </button>
+                </div>
+            </main>
+        );
+    }
+
+    if (!dashboard) {
+        return null;
+    }
+
+    const {
+        summary,
+        recentNotes,
+        recentFiles,
+    } = dashboard;
 
     return (
         <main className="workspace-page">
@@ -29,97 +187,334 @@ export function DashboardPage() {
                     </h1>
 
                     <p>
-                        Your personal cloud
-                        workspace is ready.
+                        Here is an overview
+                        of your private
+                        cloud workspace.
                     </p>
                 </div>
+
+                {isLoading && (
+                    <div
+                        className="count-badge"
+                        role="status"
+                    >
+                        Refreshing...
+                    </div>
+                )}
             </header>
 
-            <div className="dashboard-feature-grid">
+            {error && (
+                <div
+                    className="form-alert"
+                    role="alert"
+                >
+                    {error}
+                </div>
+            )}
+
+            <section
+                className="dashboard-stats-grid"
+                aria-label="Workspace statistics"
+            >
                 <Link
-                    className="dashboard-feature-card"
+                    className="dashboard-stat-card"
                     to="/notes"
                 >
-                    <FileText
-                        size={30}
-                        aria-hidden="true"
-                    />
+                    <div className="dashboard-stat-icon">
+                        <FileText
+                            size={25}
+                            aria-hidden="true"
+                        />
+                    </div>
 
                     <div>
-                        <h2>Notes</h2>
+                        <span>
+                            Notes
+                        </span>
 
-                        <p>
-                            Create, edit,
-                            search and organize
-                            your private notes.
-                        </p>
+                        <strong>
+                            {
+                                summary
+                                    .notesCount
+                            }
+                        </strong>
                     </div>
                 </Link>
 
                 <Link
-                    className="dashboard-feature-card"
+                    className="dashboard-stat-card"
                     to="/files"
                 >
-                    <HardDrive
-                        size={30}
-                        aria-hidden="true"
-                    />
+                    <div className="dashboard-stat-icon">
+                        <Files
+                            size={25}
+                            aria-hidden="true"
+                        />
+                    </div>
 
                     <div>
-                        <h2>
-                            File Vault
-                        </h2>
+                        <span>
+                            Files
+                        </span>
 
-                        <p>
-                            Securely upload,
-                            organize, download
-                            and delete private
-                            S3 files.
-                        </p>
+                        <strong>
+                            {
+                                summary
+                                    .filesCount
+                            }
+                        </strong>
                     </div>
                 </Link>
-            </div>
 
-            <section className="welcome-card">
-                <h2>
-                    Account information
-                </h2>
-
-                <dl>
-                    <div>
-                        <dt>Name</dt>
-                        <dd>
-                            {user?.name}
-                        </dd>
+                <div className="dashboard-stat-card">
+                    <div className="dashboard-stat-icon">
+                        <HardDrive
+                            size={25}
+                            aria-hidden="true"
+                        />
                     </div>
 
                     <div>
-                        <dt>Email</dt>
-                        <dd>
-                            {user?.email}
-                        </dd>
-                    </div>
+                        <span>
+                            Storage used
+                        </span>
 
-                    <div>
-                        <dt>
-                            Storage limit
-                        </dt>
-
-                        <dd>
-                            {Math.round(
-                                (
-                                    user
-                                        ?.storageLimitBytes ??
-                                    0
-                                ) /
-                                1024 /
-                                1024,
-                            )}{" "}
-                            MB
-                        </dd>
+                        <strong>
+                            {formatFileSize(
+                                summary
+                                    .storageUsedBytes,
+                            )}
+                        </strong>
                     </div>
-                </dl>
+                </div>
             </section>
+
+            <section className="storage-card">
+                <div className="storage-heading">
+                    <div>
+                        <p className="eyebrow">
+                            Storage
+                        </p>
+
+                        <h2>
+                            Storage usage
+                        </h2>
+                    </div>
+
+                    <strong>
+                        {
+                            summary
+                                .storageUsagePercentage
+                        }
+                        %
+                    </strong>
+                </div>
+
+                <div
+                    className="storage-progress-track"
+                    role="progressbar"
+                    aria-label="Storage used"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={
+                        summary
+                            .storageUsagePercentage
+                    }
+                >
+                    <div
+                        className="storage-progress-value"
+                        style={{
+                            width:
+                                `${summary.storageUsagePercentage}%`,
+                        }}
+                    />
+                </div>
+
+                <div className="storage-details">
+                    <span>
+                        {formatFileSize(
+                            summary
+                                .storageUsedBytes,
+                        )}{" "}
+                        used
+                    </span>
+
+                    <span>
+                        {formatFileSize(
+                            summary
+                                .storageRemainingBytes,
+                        )}{" "}
+                        available
+                    </span>
+
+                    <span>
+                        {formatFileSize(
+                            summary
+                                .storageLimitBytes,
+                        )}{" "}
+                        total
+                    </span>
+                </div>
+            </section>
+
+            <div className="dashboard-recent-grid">
+                <section className="recent-panel">
+                    <div className="recent-panel-header">
+                        <div>
+                            <p className="eyebrow">
+                                Notes
+                            </p>
+
+                            <h2>
+                                Recently edited
+                            </h2>
+                        </div>
+
+                        <Link to="/notes">
+                            View all
+                        </Link>
+                    </div>
+
+                    {recentNotes.length ===
+                        0 ? (
+                        <div className="recent-empty">
+                            <FileText
+                                size={30}
+                                aria-hidden="true"
+                            />
+
+                            <p>
+                                No notes yet.
+                            </p>
+
+                            <Link to="/notes">
+                                Create a note
+                            </Link>
+                        </div>
+                    ) : (
+                        <div className="recent-list">
+                            {recentNotes.map(
+                                (note) => (
+                                    <Link
+                                        className="recent-item"
+                                        to={
+                                            `/notes/${note.id}`
+                                        }
+                                        key={
+                                            note.id
+                                        }
+                                    >
+                                        <div>
+                                            <strong>
+                                                {
+                                                    note.title
+                                                }
+                                            </strong>
+
+                                            <p>
+                                                {truncateText(
+                                                    note.content ||
+                                                    "No content",
+                                                    90,
+                                                )}
+                                            </p>
+                                        </div>
+
+                                        <time
+                                            dateTime={
+                                                note.updatedAt
+                                            }
+                                        >
+                                            {formatDate(
+                                                note.updatedAt,
+                                            )}
+                                        </time>
+                                    </Link>
+                                ),
+                            )}
+                        </div>
+                    )}
+                </section>
+
+                <section className="recent-panel">
+                    <div className="recent-panel-header">
+                        <div>
+                            <p className="eyebrow">
+                                Files
+                            </p>
+
+                            <h2>
+                                Recently uploaded
+                            </h2>
+                        </div>
+
+                        <Link to="/files">
+                            View all
+                        </Link>
+                    </div>
+
+                    {recentFiles.length ===
+                        0 ? (
+                        <div className="recent-empty">
+                            <HardDrive
+                                size={30}
+                                aria-hidden="true"
+                            />
+
+                            <p>
+                                No files yet.
+                            </p>
+
+                            <Link to="/files">
+                                Upload a file
+                            </Link>
+                        </div>
+                    ) : (
+                        <div className="recent-list">
+                            {recentFiles.map(
+                                (file) => (
+                                    <Link
+                                        className="recent-item"
+                                        to={
+                                            `/files/${file.id}`
+                                        }
+                                        key={
+                                            file.id
+                                        }
+                                    >
+                                        <div>
+                                            <strong>
+                                                {
+                                                    file.originalName
+                                                }
+                                            </strong>
+
+                                            <p>
+                                                {formatFileSize(
+                                                    file.sizeBytes,
+                                                )}{" "}
+                                                ·{" "}
+                                                {file.extension
+                                                    .toUpperCase()}
+                                            </p>
+                                        </div>
+
+                                        <time
+                                            dateTime={
+                                                file.createdAt
+                                            }
+                                        >
+                                            {formatDate(
+                                                file.createdAt,
+                                            )}
+                                        </time>
+                                    </Link>
+                                ),
+                            )}
+                        </div>
+                    )}
+                </section>
+            </div>
         </main>
     );
 }

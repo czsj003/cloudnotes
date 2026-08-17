@@ -14,11 +14,13 @@
     "typecheck:files-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/files-smoke-test.ts src/types/express.d.ts",
     "typecheck:upload-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/upload-smoke-test.ts src/types/express.d.ts",
     "typecheck:lifecycle-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/file-lifecycle-smoke-test.ts src/types/express.d.ts",
+    "typecheck:dashboard-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/dashboard-smoke-test.ts src/types/express.d.ts",
     "test:auth": "tsx scripts/auth-smoke-test.ts",
     "test:notes": "tsx scripts/notes-smoke-test.ts",
     "test:files": "tsx scripts/files-smoke-test.ts",
     "test:upload": "tsx scripts/upload-smoke-test.ts",
-    "test:lifecycle": "tsx scripts/file-lifecycle-smoke-test.ts"
+    "test:lifecycle": "tsx scripts/file-lifecycle-smoke-test.ts",
+    "test:dashboard": "tsx scripts/dashboard-smoke-test.ts"
   },
   "keywords": [],
   "author": "",

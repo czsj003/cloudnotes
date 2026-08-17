@@ -1084,3 +1084,250 @@
       repeat(3, minmax(0, 1fr));
   }
 }
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.dashboard-stat-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #e0e5ee;
+  border-radius: 16px;
+  color: #172033;
+  background: white;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgb(22 34 61 / 5%);
+}
+
+a.dashboard-stat-card:hover {
+  border-color: #aebde8;
+  transform: translateY(-1px);
+}
+
+.dashboard-stat-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  color: #3157d5;
+  background: #eef2ff;
+}
+
+.dashboard-stat-card div:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.dashboard-stat-card span {
+  color: #667085;
+  font-size: 0.86rem;
+}
+
+.dashboard-stat-card strong {
+  overflow-wrap: anywhere;
+  font-size: 1.65rem;
+}
+
+.storage-card,
+.recent-panel {
+  border: 1px solid #e0e5ee;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 10px 30px rgb(22 34 61 / 5%);
+}
+
+.storage-card {
+  margin-bottom: 24px;
+  padding: 24px;
+}
+
+.storage-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.storage-heading h2 {
+  margin: 5px 0 0;
+}
+
+.storage-heading > strong {
+  color: #3157d5;
+  font-size: 1.35rem;
+}
+
+.storage-progress-track {
+  height: 12px;
+  overflow: hidden;
+  margin: 22px 0 12px;
+  border-radius: 999px;
+  background: #e9edf5;
+}
+
+.storage-progress-value {
+  min-width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #3157d5,
+    #6c85e8
+  );
+  transition: width 250ms ease;
+}
+
+.storage-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 18px;
+  color: #667085;
+  font-size: 0.84rem;
+}
+
+.dashboard-recent-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.recent-panel {
+  min-width: 0;
+  padding: 24px;
+}
+
+.recent-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.recent-panel-header h2 {
+  margin: 5px 0 0;
+}
+
+.recent-panel-header > a {
+  flex: 0 0 auto;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.recent-list {
+  display: grid;
+}
+
+.recent-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 0;
+  border-top: 1px solid #edf0f5;
+  color: #172033;
+  text-decoration: none;
+}
+
+.recent-item:first-child {
+  border-top: 0;
+}
+
+.recent-item:hover strong {
+  color: #3157d5;
+}
+
+.recent-item > div {
+  min-width: 0;
+}
+
+.recent-item strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-item p {
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-item time {
+  max-width: 135px;
+  flex: 0 0 auto;
+  color: #7a8499;
+  font-size: 0.76rem;
+  text-align: right;
+}
+
+.recent-empty {
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  border: 1px dashed #d2d8e5;
+  border-radius: 12px;
+  color: #7a8499;
+  text-align: center;
+  background: #fafbfc;
+}
+
+.recent-empty p {
+  margin: 0;
+}
+
+.recent-empty a {
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-recent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .storage-heading,
+  .recent-panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .recent-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .recent-item time {
+    max-width: none;
+    text-align: left;
+  }
+}

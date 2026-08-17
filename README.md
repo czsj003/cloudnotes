@@ -124,6 +124,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 8 notes](docs/DAY_8_NOTES.md)
 - [Day 9 notes](docs/DAY_9_NOTES.md)
 - [Day 10 notes](docs/DAY_10_NOTES.md)
+- [Day 11 notes](docs/DAY_11_NOTES.md)
 
 ## Backend Foundation
 
@@ -353,3 +354,19 @@ Authenticated users can manage private S3 files from the React UI:
 The frontend sends uploads as `multipart/form-data`. Axios chooses the
 correct request content type and multipart boundary automatically; the
 shared API client must not force every request to `application/json`.
+
+## Dashboard
+
+The authenticated dashboard provides a user-scoped overview of the cloud
+workspace:
+
+- Total note count
+- Total file count
+- Storage used, remaining, and percentage
+- Five most recently edited notes
+- Five most recently uploaded files
+- Direct navigation to note and file details
+
+Dashboard queries always include the authenticated user's ID. File storage
+usage is calculated from MongoDB metadata without listing or downloading
+objects from S3.
