@@ -7,6 +7,7 @@ import type {
     RegisterPayload,
     User,
 } from "../types/auth";
+import { showToast } from "../utils/toast";
 
 export async function registerRequest(
     payload: RegisterPayload,
@@ -14,6 +15,10 @@ export async function registerRequest(
     const response = await api.post<
         ApiSuccessResponse<AuthResult>
     >("/auth/register", payload);
+
+    showToast({
+        message: "Your account was created successfully.",
+    });
 
     return response.data.data;
 }
@@ -24,6 +29,10 @@ export async function loginRequest(
     const response = await api.post<
         ApiSuccessResponse<AuthResult>
     >("/auth/login", payload);
+
+    showToast({
+        message: "Welcome back to Cloud Notes.",
+    });
 
     return response.data.data;
 }

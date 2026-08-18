@@ -4,6 +4,7 @@ import {
     getAccessToken,
     removeAccessToken,
 } from "../utils/tokenStorage";
+import { showToast } from "../utils/toast";
 
 export const api = axios.create({
     baseURL:
@@ -31,6 +32,13 @@ api.interceptors.response.use(
             getAccessToken()
         ) {
             removeAccessToken();
+
+            showToast({
+                message:
+                    "Your session expired. Please log in again.",
+                variant: "error",
+                duration: 6_000,
+            });
 
             window.dispatchEvent(
                 new CustomEvent("auth:unauthorized"),

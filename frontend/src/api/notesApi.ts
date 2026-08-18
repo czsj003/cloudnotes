@@ -8,6 +8,7 @@ import type {
     NoteListQuery,
     UpdateNotePayload,
 } from "../types/note";
+import { showToast } from "../utils/toast";
 import { api } from "./axios";
 
 export async function getNotesRequest(
@@ -44,6 +45,10 @@ export async function createNoteRequest(
         ApiSuccessResponse<{ note: Note }>
     >("/notes", payload);
 
+    showToast({
+        message: "Note created successfully.",
+    });
+
     return response.data.data.note;
 }
 
@@ -55,6 +60,10 @@ export async function updateNoteRequest(
         ApiSuccessResponse<{ note: Note }>
     >(`/notes/${noteId}`, payload);
 
+    showToast({
+        message: "Note changes saved.",
+    });
+
     return response.data.data.note;
 }
 
@@ -62,4 +71,9 @@ export async function deleteNoteRequest(
     noteId: string,
 ): Promise<void> {
     await api.delete(`/notes/${noteId}`);
+
+    showToast({
+        message: "Note deleted successfully.",
+        variant: "info",
+    });
 }

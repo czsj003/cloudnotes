@@ -125,6 +125,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 9 notes](docs/DAY_9_NOTES.md)
 - [Day 10 notes](docs/DAY_10_NOTES.md)
 - [Day 11 notes](docs/DAY_11_NOTES.md)
+- [Day 12 notes](docs/DAY_12_NOTES.md)
 
 ## Backend Foundation
 
@@ -370,3 +371,17 @@ workspace:
 Dashboard queries always include the authenticated user's ID. File storage
 usage is calculated from MongoDB metadata without listing or downloading
 objects from S3.
+
+## User Feedback and Accessibility
+
+The frontend includes reusable feedback and keyboard-accessibility features:
+
+- Success, error, and informational toast notifications
+- Automatic toast dismissal and manual close controls
+- Session-expiration feedback
+- Accessible confirmation dialogs with focus trapping
+- Escape-key dialog cancellation
+- Focus restoration after a dialog closes
+- Skip-to-content navigation
+- Route announcements and descriptive page titles
+- Reduced-motion support

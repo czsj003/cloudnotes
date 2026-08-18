@@ -13,6 +13,7 @@ import {
 import {
     useAuth,
 } from "../../hooks/useAuth";
+import { showToast } from "../../utils/toast";
 
 export function AppLayout() {
     const {
@@ -20,8 +21,21 @@ export function AppLayout() {
         logout,
     } = useAuth();
 
+    const handleLogout = () => {
+        logout();
+
+        showToast({
+            message: "You have been logged out.",
+            variant: "info",
+        });
+    };
+
     return (
         <div className="app-shell">
+            <a className="skip-link" href="#main-content">
+                Skip to main content
+            </a>
+
             <aside className="sidebar">
                 <div className="sidebar-brand">
                     <FolderLock
@@ -33,7 +47,10 @@ export function AppLayout() {
                     </span>
                 </div>
 
-                <nav className="sidebar-nav">
+                <nav
+                    className="sidebar-nav"
+                    aria-label="Primary navigation"
+                >
                     <NavLink to="/dashboard">
                         <LayoutDashboard
                             size={19}
@@ -73,7 +90,7 @@ export function AppLayout() {
                     <button
                         type="button"
                         aria-label="Log out"
-                        onClick={logout}
+                        onClick={handleLogout}
                     >
                         <LogOut
                             size={18}
@@ -83,7 +100,11 @@ export function AppLayout() {
                 </div>
             </aside>
 
-            <div className="app-content">
+            <div
+                id="main-content"
+                className="app-content"
+                tabIndex={-1}
+            >
                 <Outlet />
             </div>
         </div>

@@ -13,6 +13,7 @@ import type {
     UploadFilePayload,
     VaultFile,
 } from "../types/file";
+import { showToast } from "../utils/toast";
 import { api } from "./axios";
 
 export async function getFilesRequest(
@@ -100,6 +101,10 @@ export async function uploadFileRequest(
         },
     );
 
+    showToast({
+        message: "File uploaded successfully.",
+    });
+
     return response.data.data.file;
 }
 
@@ -116,6 +121,10 @@ export async function updateFileRequest(
         payload,
     );
 
+    showToast({
+        message: "File metadata saved.",
+    });
+
     return response.data.data.file;
 }
 
@@ -128,6 +137,11 @@ export async function getFileDownloadRequest(
         }>
     >(`/files/${fileId}/download`);
 
+    showToast({
+        message: "Your download is ready.",
+        variant: "info",
+    });
+
     return response.data.data.download;
 }
 
@@ -137,4 +151,9 @@ export async function deleteFileRequest(
     await api.delete(
         `/files/${fileId}`,
     );
+
+    showToast({
+        message: "File deleted successfully.",
+        variant: "info",
+    });
 }

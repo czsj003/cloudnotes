@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
+import { RouteAnnouncer } from "./components/common/RouteAnnouncer";
+import { ToastViewport } from "./components/common/ToastViewport";
 import { AuthProvider } from "./context/AuthContext";
 
 import "./index.css";
@@ -12,6 +14,9 @@ createRoot(
 ).render(
   <StrictMode>
     <BrowserRouter>
+      <RouteAnnouncer />
+      <ToastViewport />
+
       <AuthProvider>
         <App />
       </AuthProvider>
