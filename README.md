@@ -60,6 +60,10 @@ npm run dev
 
 The frontend runs at `http://localhost:5173`.
 
+If that port is already occupied, Vite may select another local port such as
+`5174`. In development, the API accepts HTTP requests from `localhost` and
+`127.0.0.1` on dynamic ports. Production still accepts only `CLIENT_URL`.
+
 ### Backend
 
 ```bash

@@ -3,8 +3,8 @@ import express from "express";
 import helmet from "helmet";
 
 import {
-    env,
-} from "./config/env.js";
+    corsOptions,
+} from "./config/cors.js";
 import {
     errorHandler,
 } from "./middleware/error.middleware.js";
@@ -24,10 +24,7 @@ app.disable("x-powered-by");
 app.use(helmet());
 
 app.use(
-    cors({
-        origin: env.CLIENT_URL,
-        credentials: true,
-    }),
+    cors(corsOptions),
 );
 
 app.use(

@@ -53,6 +53,44 @@ try {
     const baseUrl = `http://127.0.0.1:${address.port}/api`;
     const jsonHeaders = { "Content-Type": "application/json" };
 
+    const allowedPreflight = await fetch(
+        `${baseUrl}/auth/login`,
+        {
+            method: "OPTIONS",
+            headers: {
+                Origin: "http://localhost:5174",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        },
+    );
+
+    assert.equal(allowedPreflight.status, 204);
+    assert.equal(
+        allowedPreflight.headers.get(
+            "access-control-allow-origin",
+        ),
+        "http://localhost:5174",
+    );
+
+    const blockedPreflight = await fetch(
+        `${baseUrl}/auth/login`,
+        {
+            method: "OPTIONS",
+            headers: {
+                Origin: "https://evil.example",
+                "Access-Control-Request-Method": "POST",
+            },
+        },
+    );
+
+    assert.equal(
+        blockedPreflight.headers.get(
+            "access-control-allow-origin",
+        ),
+        null,
+    );
+
     const health = await request(baseUrl, "/health");
     assert.equal(health.status, 200);
     assert.equal(health.body.data?.database, "connected");
