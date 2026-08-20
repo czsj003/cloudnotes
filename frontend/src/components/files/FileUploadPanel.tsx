@@ -16,29 +16,21 @@ import {
     uploadFileRequest,
 } from "../../api/filesApi";
 import {
+    FILE_INPUT_ACCEPT,
+} from "../../constants/fileUpload";
+import {
     getApiErrorMessage,
 } from "../../utils/getApiErrorMessage";
 import {
     parseTags,
 } from "../../utils/parseTags";
 import {
+    validateSelectedFile,
+} from "../../utils/validateSelectedFile";
+import {
     fileMetadataSchema,
     type FileMetadataFormValues,
 } from "./fileMetadataSchema";
-
-const MAX_FILE_SIZE =
-    10 * 1024 * 1024;
-
-const ACCEPTED_FILES = [
-    ".pdf",
-    ".jpg",
-    ".jpeg",
-    ".png",
-    ".txt",
-    ".md",
-    ".doc",
-    ".docx",
-].join(",");
 
 interface FileUploadPanelProps {
     onUploaded: () => void;
@@ -112,27 +104,12 @@ export function FileUploadPanel({
             return;
         }
 
-        if (
-            file.size >
-            MAX_FILE_SIZE
-        ) {
+        const validationError =
+            validateSelectedFile(file);
+
+        if (validationError) {
             setSelectedFile(null);
-
-            setFileError(
-                "File cannot exceed 10 MB",
-            );
-
-            event.target.value = "";
-            return;
-        }
-
-        if (file.size === 0) {
-            setSelectedFile(null);
-
-            setFileError(
-                "File cannot be empty",
-            );
-
+            setFileError(validationError);
             event.target.value = "";
             return;
         }
@@ -254,7 +231,7 @@ export function FileUploadPanel({
                         id="vault-file"
                         className="visually-hidden-file"
                         type="file"
-                        accept={ACCEPTED_FILES}
+                        accept={FILE_INPUT_ACCEPT}
                         disabled={isSubmitting}
                         onChange={
                             onFileChange

@@ -6,6 +6,9 @@ import {
     register,
 } from "../controllers/auth.controller.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
+import {
+    authRateLimiter,
+} from "../middleware/rateLimit.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
 import {
     loginSchema,
@@ -16,12 +19,14 @@ const authRouter = Router();
 
 authRouter.post(
     "/register",
+    authRateLimiter,
     validate(registerSchema),
     register,
 );
 
 authRouter.post(
     "/login",
+    authRateLimiter,
     validate(loginSchema),
     login,
 );

@@ -86,6 +86,26 @@ const environmentSchema = z.object({
         .min(60)
         .max(900)
         .default(300),
+
+    API_RATE_LIMIT_WINDOW_MS: z.coerce
+        .number().int().min(60_000)
+        .default(15 * 60 * 1000),
+
+    API_RATE_LIMIT_MAX_REQUESTS: z.coerce
+        .number().int().positive()
+        .default(300),
+
+    AUTH_RATE_LIMIT_WINDOW_MS: z.coerce
+        .number().int().min(60_000)
+        .default(15 * 60 * 1000),
+
+    AUTH_RATE_LIMIT_MAX_REQUESTS: z.coerce
+        .number().int().positive()
+        .default(10),
+
+    TRUST_PROXY_HOPS: z.coerce
+        .number().int().min(0).max(5)
+        .default(0),
 });
 
 const result = environmentSchema.safeParse(

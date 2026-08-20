@@ -1333,6 +1333,49 @@ a.dashboard-stat-card:hover {
   font-size: 0.84rem;
 }
 
+.storage-card-warning {
+  border-color: #f6c453;
+}
+
+.storage-card-warning .storage-heading > strong {
+  color: #b7791f;
+}
+
+.storage-card-warning .storage-progress-value {
+  background: linear-gradient(90deg, #f6c453, #ed9b34);
+}
+
+.storage-card-critical,
+.storage-card-full {
+  border-color: #f4a3a3;
+}
+
+.storage-card-critical .storage-heading > strong,
+.storage-card-full .storage-heading > strong {
+  color: #c43232;
+}
+
+.storage-card-critical .storage-progress-value,
+.storage-card-full .storage-progress-value {
+  background: linear-gradient(90deg, #e05252, #bd2c2c);
+}
+
+.storage-warning {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #8a5615;
+  background: #fff7df;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.storage-card-critical .storage-warning,
+.storage-card-full .storage-warning {
+  color: #9c2424;
+  background: #fff0f0;
+}
+
 .dashboard-recent-grid {
   display: grid;
   grid-template-columns:

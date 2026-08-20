@@ -24,3 +24,17 @@ export const ALLOWED_FILE_EXTENSIONS =
         "doc",
         "docx",
     ]);
+
+export const FILE_MIME_TYPES_BY_EXTENSION:
+    Readonly<Record<string, readonly string[]>> = {
+        pdf: ["application/pdf"],
+        jpg: ["image/jpeg"],
+        jpeg: ["image/jpeg"],
+        png: ["image/png"],
+        txt: ["text/plain"],
+        md: ["text/markdown", "text/plain"],
+        doc: ["application/msword"],
+        docx: [
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ],
+    };

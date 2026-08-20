@@ -21,6 +21,9 @@ import {
     PageLoader,
 } from "../components/common/PageLoader";
 import {
+    StorageUsageCard,
+} from "../components/dashboard/StorageUsageCard";
+import {
     useAuth,
 } from "../hooks/useAuth";
 import type {
@@ -289,73 +292,9 @@ export function DashboardPage() {
                 </div>
             </section>
 
-            <section className="storage-card">
-                <div className="storage-heading">
-                    <div>
-                        <p className="eyebrow">
-                            Storage
-                        </p>
-
-                        <h2>
-                            Storage usage
-                        </h2>
-                    </div>
-
-                    <strong>
-                        {
-                            summary
-                                .storageUsagePercentage
-                        }
-                        %
-                    </strong>
-                </div>
-
-                <div
-                    className="storage-progress-track"
-                    role="progressbar"
-                    aria-label="Storage used"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={
-                        summary
-                            .storageUsagePercentage
-                    }
-                >
-                    <div
-                        className="storage-progress-value"
-                        style={{
-                            width:
-                                `${summary.storageUsagePercentage}%`,
-                        }}
-                    />
-                </div>
-
-                <div className="storage-details">
-                    <span>
-                        {formatFileSize(
-                            summary
-                                .storageUsedBytes,
-                        )}{" "}
-                        used
-                    </span>
-
-                    <span>
-                        {formatFileSize(
-                            summary
-                                .storageRemainingBytes,
-                        )}{" "}
-                        available
-                    </span>
-
-                    <span>
-                        {formatFileSize(
-                            summary
-                                .storageLimitBytes,
-                        )}{" "}
-                        total
-                    </span>
-                </div>
-            </section>
+            <StorageUsageCard
+                summary={summary}
+            />
 
             <div className="dashboard-recent-grid">
                 <section className="recent-panel">

@@ -18,6 +18,9 @@ import { ApiError } from "../utils/ApiError.js";
 import {
     generateFileKey,
 } from "../utils/fileKey.js";
+import {
+    validateFileContent,
+} from "../utils/validateFileContent.js";
 import type {
     UploadFileInput,
 } from "../validators/file.validator.js";
@@ -110,16 +113,21 @@ export async function uploadUserFile(
         );
     }
 
-    await ensureStorageCapacity(
-        userId,
-        file.size,
-    );
-
     const generated =
         generateFileKey(
             userId,
             file.originalname,
         );
+
+    validateFileContent(
+        file,
+        generated.extension,
+    );
+
+    await ensureStorageCapacity(
+        userId,
+        file.size,
+    );
 
     await uploadObject({
         key: generated.s3Key,

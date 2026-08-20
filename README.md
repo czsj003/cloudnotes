@@ -130,6 +130,8 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 10 notes](docs/DAY_10_NOTES.md)
 - [Day 11 notes](docs/DAY_11_NOTES.md)
 - [Day 12 notes](docs/DAY_12_NOTES.md)
+- [Day 13 notes](docs/DAY_13_NOTES.md)
+- [Deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)
 
 ## Backend Foundation
 
@@ -389,3 +391,19 @@ The frontend includes reusable feedback and keyboard-accessibility features:
 - Skip-to-content navigation
 - Route announcements and descriptive page titles
 - Reduced-motion support
+
+## Security Hardening
+
+The API uses Helmet security headers, environment-aware CORS, general API
+rate limiting, stricter authentication rate limiting, JWT authentication,
+user-scoped database queries, private S3 objects, upload size and quota
+checks, and extension, MIME, and basic file-signature validation.
+
+The built-in limiter uses process memory and is appropriate for local
+development or one backend instance. A multi-instance deployment should use
+a shared rate-limit store such as Redis.
+
+## Deployment
+
+Review the [deployment checklist](docs/DEPLOYMENT_CHECKLIST.md) before
+deploying the frontend or backend.

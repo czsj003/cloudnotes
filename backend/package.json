@@ -15,12 +15,14 @@
     "typecheck:upload-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/upload-smoke-test.ts src/types/express.d.ts",
     "typecheck:lifecycle-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/file-lifecycle-smoke-test.ts src/types/express.d.ts",
     "typecheck:dashboard-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/dashboard-smoke-test.ts src/types/express.d.ts",
+    "typecheck:security-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/security-smoke-test.ts src/types/express.d.ts",
     "test:auth": "tsx scripts/auth-smoke-test.ts",
     "test:notes": "tsx scripts/notes-smoke-test.ts",
     "test:files": "tsx scripts/files-smoke-test.ts",
     "test:upload": "tsx scripts/upload-smoke-test.ts",
     "test:lifecycle": "tsx scripts/file-lifecycle-smoke-test.ts",
-    "test:dashboard": "tsx scripts/dashboard-smoke-test.ts"
+    "test:dashboard": "tsx scripts/dashboard-smoke-test.ts",
+    "test:security": "tsx scripts/security-smoke-test.ts"
   },
   "keywords": [],
   "author": "",
@@ -33,6 +35,7 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.6.2",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.8.1",
