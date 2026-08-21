@@ -16,13 +16,16 @@
     "typecheck:lifecycle-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/file-lifecycle-smoke-test.ts src/types/express.d.ts",
     "typecheck:dashboard-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/dashboard-smoke-test.ts src/types/express.d.ts",
     "typecheck:security-test": "tsc --ignoreConfig --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --esModuleInterop --skipLibCheck scripts/security-smoke-test.ts src/types/express.d.ts",
+    "typecheck:tests": "npm run typecheck:auth-test && npm run typecheck:notes-test && npm run typecheck:files-test && npm run typecheck:upload-test && npm run typecheck:lifecycle-test && npm run typecheck:dashboard-test && npm run typecheck:security-test",
     "test:auth": "tsx scripts/auth-smoke-test.ts",
     "test:notes": "tsx scripts/notes-smoke-test.ts",
     "test:files": "tsx scripts/files-smoke-test.ts",
     "test:upload": "tsx scripts/upload-smoke-test.ts",
     "test:lifecycle": "tsx scripts/file-lifecycle-smoke-test.ts",
     "test:dashboard": "tsx scripts/dashboard-smoke-test.ts",
-    "test:security": "tsx scripts/security-smoke-test.ts"
+    "test:security": "tsx scripts/security-smoke-test.ts",
+    "test:all": "npm run test:auth && npm run test:notes && npm run test:files && npm run test:upload && npm run test:lifecycle && npm run test:dashboard && npm run test:security",
+    "check": "npm run typecheck && npm run typecheck:tests && npm run build"
   },
   "keywords": [],
   "author": "",

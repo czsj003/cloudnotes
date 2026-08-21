@@ -2,70 +2,65 @@
 
 ## Overview
 
-Cloud Notes + File Vault is a personal cloud workspace.
+Cloud Notes + File Vault is a full-stack personal cloud workspace. The React
+frontend communicates with an Express API. MongoDB stores users, notes, and
+file metadata. AWS S3 stores actual private file content.
 
-The React frontend communicates with an Express API. MongoDB stores
-users, notes, and file metadata. AWS S3 stores actual file contents.
+## System Diagram
 
-## Components
+```text
+Browser
+  | HTTPS / JSON / multipart / Bearer JWT
+  v
+React + TypeScript frontend
+  |
+  v
+Express + TypeScript API
+  |
+  +---- MongoDB: users, notes, file metadata
+  +---- AWS S3: private file contents
+```
 
-### React frontend
+## Frontend Responsibilities
 
-Responsible for:
+- Authentication state and protected routes
+- Dashboard, Notes, and File Vault interfaces
+- Upload progress, search, filtering, sorting, and pagination
+- Loading, empty, success, error, and storage-warning states
+- Accessible dialogs, notifications, announcements, and error fallback
 
-- Authentication forms
-- Dashboard
-- Notes interface
-- File upload interface
-- Search and filtering
-- Loading and error states
+## Backend Responsibilities
 
-### Express backend
+- Environment and request validation
+- Authentication and user-level authorization
+- Notes and file metadata CRUD
+- Upload size, type, signature, and storage quota validation
+- S3 upload, deletion, and presigned download URLs
+- Rate limiting, errors, health monitoring, and graceful shutdown
 
-Responsible for:
+## Authentication Flow
 
-- Authentication
-- JWT verification
-- Notes CRUD
-- User-level authorization
-- File validation
-- S3 uploads and deletion
-- Presigned download URLs
-- Database access
+1. User submits credentials.
+2. Backend validates them and compares the password hash.
+3. Backend returns a JWT used in protected requests.
+4. Backend verifies the token and confirms the user still exists.
 
-### MongoDB
+## Upload Flow
 
-Stores:
+1. Frontend checks file size, empty content, and extension.
+2. Backend verifies authentication, MIME, extension, and basic signature.
+3. Backend checks quota and creates a user-scoped S3 key.
+4. Backend uploads to S3 and stores metadata in MongoDB.
+5. If metadata storage fails, the backend attempts to remove the object.
 
-- Users
-- Notes
-- File metadata
+## Download and Delete Flows
 
-### AWS S3
+Downloads use both file ID and user ID before creating a short-lived URL.
+Deletion removes the S3 object before metadata so failed storage deletions
+remain retryable.
 
-Stores:
+## Security Boundary
 
-- Uploaded file contents
-
-The S3 bucket remains private.
-
-## Upload flow
-
-1. User selects a file.
-2. Frontend sends multipart form data to the backend.
-3. Backend verifies the JWT.
-4. Backend validates file size and type.
-5. Backend creates a unique S3 key.
-6. Backend uploads the file to S3.
-7. Backend stores metadata in MongoDB.
-8. Backend returns the created file record.
-
-## Download flow
-
-1. User requests a file download.
-2. Backend verifies the JWT.
-3. Backend loads the file record.
-4. Backend confirms that the file belongs to the current user.
-5. Backend generates a short-lived presigned URL.
-6. Frontend opens the URL.
-7. Browser downloads the object from S3.
+The frontend is not trusted to enforce authorization. Every private backend
+query includes the authenticated user ID. Helmet, CORS, rate limiting, upload
+limits, content validation, private S3, and temporary URLs add protection.

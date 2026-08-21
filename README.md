@@ -5,7 +5,8 @@ storing private files.
 
 ## Project Status
 
-Currently under development.
+Feature-complete portfolio MVP. Final QA and deployment preparation are in
+progress.
 
 ## Core Features
 
@@ -109,6 +110,11 @@ AWS_SECRET_ACCESS_KEY=your_secret_access_key
 AWS_S3_BUCKET_NAME=your_private_bucket_name
 MAX_FILE_SIZE_BYTES=10485760
 DOWNLOAD_URL_EXPIRES_IN_SECONDS=300
+API_RATE_LIMIT_WINDOW_MS=900000
+API_RATE_LIMIT_MAX_REQUESTS=300
+AUTH_RATE_LIMIT_WINDOW_MS=900000
+AUTH_RATE_LIMIT_MAX_REQUESTS=10
+TRUST_PROXY_HOPS=0
 ```
 
 Never commit `.env` files, AWS credentials, database credentials, or JWT
@@ -131,7 +137,10 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 11 notes](docs/DAY_11_NOTES.md)
 - [Day 12 notes](docs/DAY_12_NOTES.md)
 - [Day 13 notes](docs/DAY_13_NOTES.md)
+- [Day 14 notes](docs/DAY_14_NOTES.md)
 - [Deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)
+- [QA checklist](docs/QA_CHECKLIST.md)
+- [Portfolio guide](docs/PORTFOLIO_GUIDE.md)
 
 ## Backend Foundation
 
@@ -407,3 +416,17 @@ a shared rate-limit store such as Redis.
 
 Review the [deployment checklist](docs/DEPLOYMENT_CHECKLIST.md) before
 deploying the frontend or backend.
+
+## Testing
+
+Run backend checks with `cd backend && npm run check`. Run the MongoDB and
+AWS integration suite with `npm run test:all`.
+
+Run frontend linting, unit and component tests, and the production build with
+`cd frontend && npm run check`. Use `npm run test:watch` during development.
+
+## Portfolio
+
+See the [Portfolio Guide](docs/PORTFOLIO_GUIDE.md) for the project summary,
+interview introduction, resume bullet, demo data, and screenshot suggestions.
+Use the [QA Checklist](docs/QA_CHECKLIST.md) before presenting or deploying.

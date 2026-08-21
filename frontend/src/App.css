@@ -864,6 +864,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .toast,
   .skip-link {
     animation: none;
@@ -1082,8 +1083,8 @@
 }
 
 .form-field .visually-hidden-file {
-    position: absolute;
-    width: 1px;
+  position: absolute;
+  width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
@@ -1299,7 +1300,7 @@ a.dashboard-stat-card:hover {
   margin: 5px 0 0;
 }
 
-.storage-heading > strong {
+.storage-heading>strong {
   color: #3157d5;
   font-size: 1.35rem;
 }
@@ -1316,11 +1317,9 @@ a.dashboard-stat-card:hover {
   min-width: 0;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    #3157d5,
-    #6c85e8
-  );
+  background: linear-gradient(90deg,
+      #3157d5,
+      #6c85e8);
   transition: width 250ms ease;
 }
 
@@ -1337,7 +1336,7 @@ a.dashboard-stat-card:hover {
   border-color: #f6c453;
 }
 
-.storage-card-warning .storage-heading > strong {
+.storage-card-warning .storage-heading>strong {
   color: #b7791f;
 }
 
@@ -1350,8 +1349,8 @@ a.dashboard-stat-card:hover {
   border-color: #f4a3a3;
 }
 
-.storage-card-critical .storage-heading > strong,
-.storage-card-full .storage-heading > strong {
+.storage-card-critical .storage-heading>strong,
+.storage-card-full .storage-heading>strong {
   color: #c43232;
 }
 
@@ -1400,7 +1399,7 @@ a.dashboard-stat-card:hover {
   margin: 5px 0 0;
 }
 
-.recent-panel-header > a {
+.recent-panel-header>a {
   flex: 0 0 auto;
   font-size: 0.86rem;
   font-weight: 700;
@@ -1431,7 +1430,7 @@ a.dashboard-stat-card:hover {
   color: #3157d5;
 }
 
-.recent-item > div {
+.recent-item>div {
   min-width: 0;
 }
 
@@ -1509,5 +1508,64 @@ a.dashboard-stat-card:hover {
   .recent-item time {
     max-width: none;
     text-align: left;
+  }
+}
+
+.fatal-error-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  color: #172033;
+  background:
+    radial-gradient(circle at top left,
+      rgb(49 87 213 / 12%),
+      transparent 40%),
+    #f6f8fc;
+}
+
+.fatal-error-card {
+  width: min(100%, 540px);
+  padding: 42px;
+  border: 1px solid #e0e5ee;
+  border-radius: 20px;
+  text-align: center;
+  background: white;
+  box-shadow:
+    0 20px 60px rgb(22 34 61 / 12%);
+}
+
+.fatal-error-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border-radius: 18px;
+  color: #c43232;
+  background: #fff0f0;
+}
+
+.fatal-error-card h1 {
+  margin: 8px 0 14px;
+  font-size: clamp(1.8rem,
+      5vw,
+      2.5rem);
+}
+
+.fatal-error-card>p:not(.eyebrow) {
+  max-width: 430px;
+  margin: 0 auto 26px;
+  color: #667085;
+  line-height: 1.65;
+}
+
+.fatal-error-card .primary-button {
+  margin: 0 auto;
+}
+
+@media (max-width: 520px) {
+  .fatal-error-card {
+    padding: 30px 22px;
   }
 }
