@@ -1,69 +1,45 @@
 # Deployment Checklist
 
+## Local Verification
+
+- [ ] Backend `npm run check` and `npm run test:all` pass.
+- [ ] Frontend `npm run check` passes.
+- [ ] Both dependency audits pass.
+- [ ] Git is clean and no secrets are tracked.
+
 ## Backend Environment
 
-- Set `NODE_ENV=production`.
-- Set `CLIENT_URL` to the deployed frontend HTTPS URL.
-- Use a strong JWT secret with at least 32 characters.
-- Configure production MongoDB and AWS credentials.
-- Set `TRUST_PROXY_HOPS=1` when running behind one trusted proxy.
-- Review API and authentication rate limits.
+- [ ] `NODE_ENV=production`.
+- [ ] `CLIENT_URL` exactly matches the frontend HTTPS origin.
+- [ ] Dedicated MongoDB and AWS credentials are configured.
+- [ ] JWT secret is strong and private.
+- [ ] `TRUST_PROXY_HOPS=1` behind one trusted proxy.
+- [ ] Rate limits are reviewed.
 
 ## Frontend Environment
 
-- Set `VITE_API_URL` to the deployed backend API URL.
-- Use HTTPS for frontend and backend URLs.
-- Rebuild the frontend after changing environment variables.
+- [ ] `VITE_API_URL` points to the backend `/api` URL.
+- [ ] No secret uses a `VITE_` prefix.
+- [ ] Direct React Router URLs load successfully.
 
-## MongoDB
+## MongoDB and AWS S3
 
-- Restrict database network access.
-- Use a dedicated least-privilege database user.
-- Never expose the MongoDB connection string in frontend code.
+- [ ] MongoDB uses a dedicated least-privilege user.
+- [ ] S3 Block Public Access remains enabled.
+- [ ] IAM access is limited to required bucket operations.
+- [ ] Upload, download, and deletion work after deployment.
 
-## AWS S3
+## Security and Operations
 
-- Keep the bucket private and enable Block Public Access.
-- Use a dedicated least-privilege IAM identity.
-- Never expose AWS credentials in frontend code.
-- Review object lifecycle and versioning settings.
+- [ ] Helmet, CORS, JWT, rate limiting, and upload validation work.
+- [ ] User-level data isolation is verified.
+- [ ] Production responses do not expose stack traces.
+- [ ] `/api/health` and `/api/health/ready` return HTTP 200.
+- [ ] Render uses `/api/health/ready`.
+- [ ] Rollback and secret rotation steps are understood.
 
-## Application Security
+## Portfolio Release
 
-- Confirm Helmet and production CORS are enabled.
-- Confirm API and authentication rate limits are enabled.
-- Confirm users cannot access another user's notes or files.
-- Confirm upload size, MIME, extension, signature, and quota checks.
-
-## Verification
-
-```bash
-cd backend
-npm run typecheck
-npm run build
-npm run typecheck:security-test
-npm run test:security
-```
-
-Run the existing smoke tests when MongoDB and AWS are available.
-
-```bash
-npm run test:auth
-npm run test:notes
-npm run test:files
-npm run test:upload
-npm run test:lifecycle
-npm run test:dashboard
-```
-
-```bash
-cd frontend
-npm run lint
-npm run build
-```
-
-## Multi-instance Deployment
-
-The default limiter uses process memory and is suitable for development or
-a single backend process. Use a shared store such as Redis when deploying
-multiple backend instances.
+- [ ] README and technical documents are current.
+- [ ] Demo content contains no credentials or private information.
+- [ ] Live frontend and backend URLs are added after deployment.

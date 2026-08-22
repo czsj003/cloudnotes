@@ -5,8 +5,8 @@ storing private files.
 
 ## Project Status
 
-Feature-complete portfolio MVP. Final QA and deployment preparation are in
-progress.
+Feature-complete portfolio MVP with automated tests, security hardening,
+continuous integration, deployment configuration, and final handoff docs.
 
 ## Core Features
 
@@ -138,9 +138,12 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 12 notes](docs/DAY_12_NOTES.md)
 - [Day 13 notes](docs/DAY_13_NOTES.md)
 - [Day 14 notes](docs/DAY_14_NOTES.md)
+- [Day 15 notes](docs/DAY_15_NOTES.md)
 - [Deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)
+- [Deployment guide](docs/DEPLOYMENT_GUIDE.md)
 - [QA checklist](docs/QA_CHECKLIST.md)
 - [Portfolio guide](docs/PORTFOLIO_GUIDE.md)
+- [Final handoff](docs/FINAL_HANDOFF.md)
 
 ## Backend Foundation
 
@@ -161,6 +164,15 @@ GET /api/health
 
 The health endpoint reports the application environment, database
 connection state, process uptime, and current timestamp.
+
+### Readiness Check
+
+```http
+GET /api/health/ready
+```
+
+The readiness endpoint returns HTTP 200 only when MongoDB is connected.
+Deployment platforms should use it before routing production traffic.
 
 ## Authentication API
 
@@ -430,3 +442,17 @@ Run frontend linting, unit and component tests, and the production build with
 See the [Portfolio Guide](docs/PORTFOLIO_GUIDE.md) for the project summary,
 interview introduction, resume bullet, demo data, and screenshot suggestions.
 Use the [QA Checklist](docs/QA_CHECKLIST.md) before presenting or deploying.
+
+## Continuous Integration
+
+GitHub Actions runs backend type checking and builds, frontend linting,
+tests and builds, and dependency audits for pushes and pull requests to main.
+Integration tests requiring MongoDB and AWS credentials remain local by
+default so production secrets are not required by CI.
+
+## Production Deployment
+
+The repository includes `render.yaml` for the Express API,
+`frontend/vercel.json` for the React SPA, a database-aware readiness check,
+CI, and complete deployment and rollback documentation. See the
+[Deployment Guide](docs/DEPLOYMENT_GUIDE.md) before publishing.
