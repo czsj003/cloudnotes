@@ -1,5 +1,13 @@
 # Cloud Notes Deployment Guide
 
+## Live Production URLs
+
+- Frontend: https://cloudnotes-pearl.vercel.app
+- Backend API: https://cloud-notes-api-2q7r.onrender.com
+- Readiness check: https://cloud-notes-api-2q7r.onrender.com/api/health/ready
+
+Production deployment was completed and verified on August 23, 2026.
+
 ## Architecture
 
 ```text

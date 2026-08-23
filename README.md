@@ -5,8 +5,17 @@ storing private files.
 
 ## Project Status
 
-Feature-complete portfolio MVP with automated tests, security hardening,
+Production-deployed portfolio MVP with automated tests, security hardening,
 continuous integration, deployment configuration, and final handoff docs.
+
+## Live Application
+
+- Frontend: https://cloudnotes-pearl.vercel.app
+- Backend API: https://cloud-notes-api-2q7r.onrender.com
+- API readiness: https://cloud-notes-api-2q7r.onrender.com/api/health/ready
+
+The backend runs on a free Render instance, so its first request after a
+period of inactivity may take about a minute while the service wakes up.
 
 ## Core Features
 
@@ -139,6 +148,7 @@ secrets. Commit only the provided `.env.example` files.
 - [Day 13 notes](docs/DAY_13_NOTES.md)
 - [Day 14 notes](docs/DAY_14_NOTES.md)
 - [Day 15 notes](docs/DAY_15_NOTES.md)
+- [Day 16 notes](docs/DAY_16_NOTES.md)
 - [Deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)
 - [Deployment guide](docs/DEPLOYMENT_GUIDE.md)
 - [QA checklist](docs/QA_CHECKLIST.md)
@@ -452,7 +462,9 @@ default so production secrets are not required by CI.
 
 ## Production Deployment
 
-The repository includes `render.yaml` for the Express API,
-`frontend/vercel.json` for the React SPA, a database-aware readiness check,
-CI, and complete deployment and rollback documentation. See the
-[Deployment Guide](docs/DEPLOYMENT_GUIDE.md) before publishing.
+The React frontend is deployed to Vercel at
+https://cloudnotes-pearl.vercel.app. The Express API is deployed to Render at
+https://cloud-notes-api-2q7r.onrender.com and uses the database-aware
+`/api/health/ready` health check. The repository includes `render.yaml`,
+`frontend/vercel.json`, CI, and complete deployment and rollback
+documentation. See the [Deployment Guide](docs/DEPLOYMENT_GUIDE.md).

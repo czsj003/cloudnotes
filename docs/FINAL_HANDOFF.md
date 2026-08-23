@@ -2,9 +2,12 @@
 
 ## Status
 
-Cloud Notes + File Vault is a feature-complete portfolio MVP. Code, tests,
-security hardening, CI, and deployment configuration are complete. Only the
-external Render and Vercel deployment remains.
+Cloud Notes + File Vault is a production-deployed portfolio MVP. Code,
+tests, security hardening, CI, deployment configuration, and production
+verification are complete.
+
+- Frontend: https://cloudnotes-pearl.vercel.app
+- Backend API: https://cloud-notes-api-2q7r.onrender.com
 
 ## Completed
 
@@ -19,6 +22,8 @@ external Render and Vercel deployment remains.
 - GitHub Actions CI
 - Render and Vercel configuration
 - Deployment, rollback, QA, and portfolio documentation
+- Render backend and Vercel frontend production deployment
+- Production authentication, notes, files, S3, CORS, and SPA route checks
 
 ## Verification
 
